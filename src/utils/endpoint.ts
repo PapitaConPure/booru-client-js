@@ -23,9 +23,10 @@ export function defineEndpoint<TSchema>(
 	defaultParams: Record<string, string> = {},
 	endpointOptions: {
 		fetchFn?: FetchFn;
+		userAgent?: string;
 	} = {},
 ): Endpoint<TSchema> {
-	const { fetchFn = fetchExt } = endpointOptions;
+	const { fetchFn = fetchExt, userAgent } = endpointOptions;
 	const endpointURL = typeof baseUrl === 'string' ? new URL(baseUrl) : baseUrl;
 
 	for (const [k, v] of Object.entries(defaultParams)) endpointURL.searchParams.set(k, v);
@@ -42,8 +43,15 @@ export function defineEndpoint<TSchema>(
 				init: {
 					method: methodVerb,
 					signal: AbortSignal.timeout(10_000),
+					headers: {
+						'User-Agent': userAgent ?? 'Bun/1.4.3',
+						'Accept': '*/*',
+						'Accept-Encoding': 'gzip, deflate, br',
+						'Connection': 'keep-alive',
+					},
 					...init,
 				},
+				validateStatus: (status) => status >= 200 && status < 300,
 			});
 		},
 	};
