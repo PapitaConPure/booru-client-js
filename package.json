@@ -33,8 +33,8 @@
   "module": "index.ts",
   "sideEffects": false,
   "devDependencies": {
-    "@biomejs/biome": "^2.4.11",
-    "@types/bun": "^1.3.12",
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "^1.4.5",
     "typescript": "^5"
   },
   "repository": {
