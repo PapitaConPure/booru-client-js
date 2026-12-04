@@ -67,6 +67,7 @@ export class Konachan implements Booru<KonachanSpec> {
 			postMapper = new KonachanPostMapper(),
 			tagMapper = new KonachanTagMapper(),
 			fetchFn = fetchExt,
+			userAgent = undefined,
 		} = options;
 
 		this.#postMapper = postMapper;
@@ -76,14 +77,14 @@ export class Konachan implements Booru<KonachanSpec> {
 			'get',
 			new URL('post.json', Konachan.API_BASE_URL),
 			{},
-			{ fetchFn },
+			{ fetchFn, userAgent },
 		);
 
 		this.#apiTagsEndpoint = defineEndpoint(
 			'get',
 			new URL('tag.json', Konachan.API_BASE_URL),
 			{},
-			{ fetchFn },
+			{ fetchFn, userAgent },
 		);
 	}
 

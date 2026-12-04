@@ -1,17 +1,11 @@
-import type { PostMapper } from '../../mappers/post-mapper';
-import type { TagMapper } from '../../mappers/tag-mapper';
+import type { BooruCreationOptions } from '../../types/adapters';
 import type { ValuesOf } from '../../types/util';
-import type { FetchFn } from '../../utils/endpoint';
 import type { Gelbooru } from './client';
 import type { GelbooruPostDto, GelbooruTagDto } from './dto';
 
-export interface GelbooruOptions {
-	/**Mapper used to transform Gelbooru post DTOs into {@link Post} domain entities.*/
-	postMapper?: PostMapper<GelbooruPostDto, Gelbooru>;
-	/**Mapper used to transform Gelbooru tag DTOs into {@link Tag} domain entities.*/
-	tagMapper?: TagMapper<GelbooruTagDto>;
-	/**Fetch implementation used for API requests.*/
-	fetchFn?: FetchFn;
+export interface GelbooruOptions extends BooruCreationOptions<Gelbooru, GelbooruPostDto, GelbooruTagDto> {
+	/**User-Agent string passed to API requests.*/
+	userAgent?: string;
 }
 
 export interface GelbooruCredentials {

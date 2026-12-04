@@ -74,6 +74,7 @@ export class Danbooru implements Booru<DanbooruSpec> {
 			postMapper = new DanbooruPostMapper(),
 			tagMapper = new DanbooruTagMapper(),
 			fetchFn = fetchExt,
+			userAgent = undefined,
 			useTestDomain = false,
 		} = options;
 
@@ -88,14 +89,14 @@ export class Danbooru implements Booru<DanbooruSpec> {
 			'get',
 			`${this.apiBaseUrl}/posts.json`,
 			{},
-			{ fetchFn },
+			{ fetchFn, userAgent },
 		);
 
 		this.#apiTagsEndpoint = defineEndpoint(
 			'get',
 			`${this.apiBaseUrl}/tags.json`,
 			{},
-			{ fetchFn },
+			{ fetchFn, userAgent },
 		);
 	}
 

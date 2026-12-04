@@ -1,15 +1,11 @@
-import type { PostMapper } from '../../mappers/post-mapper';
-import type { TagMapper } from '../../mappers/tag-mapper';
-import type { FetchFn } from '../../utils/endpoint';
+import type { BooruCreationOptions } from '../../types/adapters';
 import type { DanbooruPostExtra } from '../danbooru/types';
 import type { Konachan } from './client';
 import type { KonachanPostDto, KonachanTagDto } from './dto';
 
-export interface KonachanOptions {
-	/**Mapper used to transform Konachan post DTOs into {@link Post} domain entities.*/
-	postMapper?: PostMapper<KonachanPostDto, Konachan>;
-	tagMapper?: TagMapper<KonachanTagDto>;
-	fetchFn?: FetchFn;
+export interface KonachanOptions extends BooruCreationOptions<Konachan, KonachanPostDto, KonachanTagDto> {
+	/**User-Agent string passed to API requests.*/
+	userAgent?: string;
 }
 
 export interface KonachanCredentials extends Record<string, never> {}

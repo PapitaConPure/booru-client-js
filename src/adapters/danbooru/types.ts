@@ -1,17 +1,11 @@
-import type { PostMapper } from '../../mappers/post-mapper';
-import type { TagMapper } from '../../mappers/tag-mapper';
+import type { BooruCreationOptions } from '../../types/adapters';
 import type { ValuesOf } from '../../types/util';
-import type { FetchFn } from '../../utils/endpoint';
 import type { Danbooru } from './client';
 import type { DanbooruPostDto, DanbooruTagDto } from './dto';
 
-export interface DanbooruOptions {
-	/**Mapper used to transform Danbooru post DTOs into {@link Post} domain entities.*/
-	postMapper?: PostMapper<DanbooruPostDto, Danbooru>;
-	/**Mapper used to transform Danbooru tag DTOs into {@link Tag} domain entities.*/
-	tagMapper?: TagMapper<DanbooruTagDto>;
-	/**Fetch implementation used for API requests.*/
-	fetchFn?: FetchFn;
+export interface DanbooruOptions extends BooruCreationOptions<Danbooru, DanbooruPostDto, DanbooruTagDto> {
+	/**User-Agent string passed to API requests.*/
+	userAgent?: string;
 	/**Whether to make API calls to the test domain (`true`) or to the actual main site domain (`false`, default).*/
 	useTestDomain?: boolean;
 }

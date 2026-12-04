@@ -69,6 +69,7 @@ export class Gelbooru implements Booru<GelbooruSpec> {
 			postMapper = new GelbooruPostMapper(),
 			tagMapper = new GelbooruTagMapper(),
 			fetchFn = fetchExt,
+			userAgent = undefined,
 		} = options;
 
 		this.#postMapper = postMapper;
@@ -83,7 +84,7 @@ export class Gelbooru implements Booru<GelbooruSpec> {
 				q: 'index',
 				json: '1',
 			},
-			{ fetchFn },
+			{ fetchFn, userAgent },
 		);
 
 		this.#apiTagsEndpoint = defineEndpoint(
