@@ -9,7 +9,7 @@ const skipE2E = !new Set(['true', 't', '1', 'on']).has(
 
 describe.skipIf(skipE2E)('E2E: search posts', () => {
 	it('returns posts for a simple tag', async () => {
-		const client = new BooruClient(new Danbooru(), {
+		const client = new BooruClient(new Danbooru({ useTestDomain: true }), {
 			apiKey: process.env.TEST_DANBOORU_APIKEY as string,
 			login: process.env.TEST_DANBOORU_LOGIN as string,
 		});
@@ -58,7 +58,7 @@ describe.skipIf(skipE2E)('E2E: get post', () => {
 
 describe.skipIf(skipE2E)('E2E: adapter normalization', () => {
 	it('returns consistent shape across adapters', async () => {
-		const danbooru = new BooruClient(new Danbooru(), {
+		const danbooru = new BooruClient(new Danbooru({ useTestDomain: true }), {
 			apiKey: process.env.TEST_DANBOORU_APIKEY as string,
 			login: process.env.TEST_DANBOORU_LOGIN as string,
 		});
