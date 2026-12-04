@@ -3,7 +3,8 @@ import type { DanbooruPostExtra } from '../danbooru/types';
 import type { Konachan } from './client';
 import type { KonachanPostDto, KonachanTagDto } from './dto';
 
-export interface KonachanOptions extends BooruCreationOptions<Konachan, KonachanPostDto, KonachanTagDto> {
+export interface KonachanOptions
+	extends BooruCreationOptions<Konachan, KonachanPostDto, KonachanTagDto> {
 	/**User-Agent string passed to API requests.*/
 	userAgent?: string;
 }

@@ -3,7 +3,8 @@ import type { ValuesOf } from '../../types/util';
 import type { Gelbooru } from './client';
 import type { GelbooruPostDto, GelbooruTagDto } from './dto';
 
-export interface GelbooruOptions extends BooruCreationOptions<Gelbooru, GelbooruPostDto, GelbooruTagDto> {
+export interface GelbooruOptions
+	extends BooruCreationOptions<Gelbooru, GelbooruPostDto, GelbooruTagDto> {
 	/**User-Agent string passed to API requests.*/
 	userAgent?: string;
 }

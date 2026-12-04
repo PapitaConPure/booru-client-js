@@ -3,7 +3,8 @@ import type { ValuesOf } from '../../types/util';
 import type { Danbooru } from './client';
 import type { DanbooruPostDto, DanbooruTagDto } from './dto';
 
-export interface DanbooruOptions extends BooruCreationOptions<Danbooru, DanbooruPostDto, DanbooruTagDto> {
+export interface DanbooruOptions
+	extends BooruCreationOptions<Danbooru, DanbooruPostDto, DanbooruTagDto> {
 	/**User-Agent string passed to API requests.*/
 	userAgent?: string;
 	/**Whether to make API calls to the test domain (`true`) or to the actual main site domain (`false`, default).*/

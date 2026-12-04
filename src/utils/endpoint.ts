@@ -45,9 +45,9 @@ export function defineEndpoint<TSchema>(
 					signal: AbortSignal.timeout(10_000),
 					headers: {
 						'User-Agent': userAgent ?? 'Bun/1.4.3',
-						'Accept': '*/*',
+						Accept: '*/*',
 						'Accept-Encoding': 'gzip, deflate, br',
-						'Connection': 'keep-alive',
+						Connection: 'keep-alive',
 					},
 					...init,
 				},
