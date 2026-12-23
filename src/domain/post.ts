@@ -1,6 +1,6 @@
 import type { Booru } from '../adapters/booru';
 import type { AnyBooru, NameOf, PostExtraOf, PostInit, PostUrlBuilder } from '../types/booru';
-import { getSourceUrl, parseUrlForField, parseValidDate } from '../utils/misc';
+import { getSourceUrls, parseUrlForField, parseValidDate } from '../utils/misc';
 import { type PostRating, PostRatings } from './post-rating';
 
 //Force type narrowing silently
@@ -106,7 +106,7 @@ export class Post<TBooru extends AnyBooru = AnyBooru> {
 
 	/**Tries to find sources that match a URL pattern, and returns all matches (if any)*/
 	findUrlSources() {
-		return this.sources?.map(getSourceUrl).filter((s) => s != null);
+		return this.sources?.flatMap(getSourceUrls).filter((s) => s != null);
 	}
 
 	/**
@@ -115,7 +115,7 @@ export class Post<TBooru extends AnyBooru = AnyBooru> {
 	 * If no URL source is found, `undefined` is returned
 	 */
 	findFirstUrlSource() {
-		return this.sources?.map(getSourceUrl).find((s) => s != null);
+		return this.sources?.flatMap(getSourceUrls).find((s) => s != null);
 	}
 
 	/**
@@ -124,7 +124,7 @@ export class Post<TBooru extends AnyBooru = AnyBooru> {
 	 * If no URL source is found, `undefined` is returned.
 	 */
 	findLastUrlSource() {
-		const sources = this.sources?.map(getSourceUrl);
+		const sources = this.sources?.flatMap(getSourceUrls);
 
 		if (!sources) return undefined;
 

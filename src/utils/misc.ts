@@ -27,15 +27,17 @@ export function stringify(value: unknown) {
 	}
 }
 
-export function getSourceUrl(source: string) {
-	if (!source) return null;
+export function getSourceUrls(source: string): string[] {
+	if (!source) return [];
 
-	const sourceMatch = source.match(
-		/(http:\/\/|https:\/\/)(www\.)?(([a-zA-Z0-9-])+\.){1,4}([a-zA-Z]){2,6}(\/([a-zA-Z-_/.0-9#:?=&;,]*)?)?/,
+	const sourceMatches = source.matchAll(
+		/(http:\/\/|https:\/\/)(www\.)?(([a-zA-Z0-9-])+\.){1,4}([a-zA-Z]){2,6}(\/([a-zA-Z-_/.0-9#:?=&;,]*)?)?/g,
 	);
-	if (sourceMatch?.index == null) return null;
+	if (sourceMatches == null) return [];
 
-	return source.slice(sourceMatch.index, sourceMatch.index + sourceMatch[0].length);
+	return [...sourceMatches].flatMap((sourceMatch) =>
+		sourceMatch[0].split(',').filter((sourceMatch) => sourceMatch),
+	);
 }
 
 /**
